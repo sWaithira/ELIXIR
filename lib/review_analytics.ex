@@ -28,10 +28,12 @@ defmodule ReviewAnalytics do
 }
 ]
   end
+
   def count_reviews do
     reviews = get_reviews()
     Enum.count(reviews)
   end
+
   def average_rating do
     reviews = get_reviews()
     total_rating = Enum.reduce(reviews, 0, fn review, acc -> acc + review.rating end)
@@ -42,22 +44,43 @@ defmodule ReviewAnalytics do
       0
     end
   end
+
   def highest_rating do
     reviews = get_reviews()
     highest = Enum.max_by(reviews, fn review -> review.rating end)
     highest.rating
   end
+
   def lowest_rating do
     reviews = get_reviews()
     lowest = Enum.min_by(reviews, fn review -> review.rating end)
     lowest.rating
   end
+
     def five_star_reviews do
     reviews = get_reviews()
     Enum.filter(reviews, fn review -> review.rating == 5 end)
     end
+
     def filter_reviews(rating) do
     reviews = get_reviews()
     Enum.filter(reviews, fn review -> review.rating == rating end)
     end
+
+    def sort_by_rating(order \\:asc) do
+    reviews = get_reviews()
+    if order == :asc do
+      Enum.sort_by(reviews, fn review -> review.rating end, :asc)
+    else
+      Enum.sort_by(reviews, fn review -> review.rating end, :desc)
+    end
+end
+  def sort_by_date(order \\ :asc) do
+    reviews = get_reviews()
+    if order == :asc do
+      Enum.sort_by(reviews, fn review -> review.date end, :asc)
+    else
+      Enum.sort_by(reviews, fn review -> review.date end, :desc)
+    end
+  end
 end
